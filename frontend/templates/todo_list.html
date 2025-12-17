@@ -1,0 +1,29 @@
+{% for todo in todos %}
+<article class="todo-item" id="todo-{{ todo.id }}">
+    <div class="grid">
+        <div>
+            {% if todo.completed %}
+            <del>{{ todo.content }}</del>
+            {% else %}
+            {{ todo.content }}
+            {% endif %}
+        </div>
+        <div style="text-align: right;">
+            <button 
+                hx-post="/toggle/{{ todo.id }}" 
+                hx-target="#todo-list" 
+                hx-swap="innerHTML"
+                class="outline contrast">
+                {% if todo.completed %}Undo{% else %}Done{% endif %}
+            </button>
+            <button 
+                hx-delete="/delete/{{ todo.id }}" 
+                hx-target="#todo-list" 
+                hx-swap="innerHTML"
+                class="outline secondary">
+                Delete
+            </button>
+        </div>
+    </div>
+</article>
+{% endfor %}
